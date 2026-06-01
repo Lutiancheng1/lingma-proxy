@@ -19,6 +19,27 @@ if ! grep -Fq "v$VERSION" "$ROOT_DIR/site/changelog.html"; then
   exit 1
 fi
 
+if [[ ! -x "$ROOT_DIR/scripts/sync-feishu-agent-docs.sh" ]]; then
+  echo "scripts/sync-feishu-agent-docs.sh is missing or not executable." >&2
+  exit 1
+fi
+
+for expected in \
+  "docs/feishu-agent-features.md:YOUR_FEISHU_DOC_TOKEN_FEATURES" \
+  "docs/feishu-agent-pitch.md:YOUR_FEISHU_DOC_TOKEN_PITCH" \
+  "docs/feishu-agent-user-guide.md:YOUR_FEISHU_DOC_TOKEN_USER_GUIDE"; do
+  doc_path="${expected%%:*}"
+  token="${expected##*:}"
+  if ! grep -Fq "https://www.feishu.cn/docx/$token" "$ROOT_DIR/$doc_path"; then
+    echo "$doc_path is missing its Feishu cloud source link." >&2
+    exit 1
+  fi
+  if ! grep -Fq "$token" "$ROOT_DIR/scripts/sync-feishu-agent-docs.sh"; then
+    echo "scripts/sync-feishu-agent-docs.sh is missing token $token." >&2
+    exit 1
+  fi
+done
+
 python3 - "$ROOT_DIR" <<'PY'
 import pathlib
 import re
