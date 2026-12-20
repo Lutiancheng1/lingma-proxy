@@ -482,7 +482,7 @@ func toolDefinitions() []map[string]any {
 				"parameters": map[string]any{
 					"type": "object",
 					"properties": map[string]any{
-						"path": map[string]any{"type": "string", "description": "需要授权的绝对路径，例如 /Users/tiancheng/my-project"},
+						"path": map[string]any{"type": "string", "description": "需要授权的绝对路径，例如 /path/to/my-project"},
 					},
 					"required": []string{"path"},
 				},

@@ -236,8 +236,8 @@ Image support is implemented at the proxy protocol layer and then validated agai
 | Anthropic Messages base64 image block | Verified | Tested through `/v1/messages`; the model correctly described the image content. |
 | Claude Code pasted image | Verified | Tested with Claude Code style Anthropic messages containing long history, tools, a base64 image block, and Claude's image-cache path marker. |
 | Claude Code pasted image + tools | Verified | Remote mode extracts the latest image turn through IPC, then continues with Remote API native tool calling. |
-| QoderCN IPC image requests | Verified | The proxy emits QoderCN's native `qodercn:///agent/file?path=...` image URI scheme instead of the legacy Lingma URI; verified with `/Users/tiancheng/Pictures/ik2.jpg`. |
-| Hermes CLI `hermes chat --image` | Verified | Tested with `--provider custom --model kmodel --image /Users/tiancheng/Pictures/ik2.jpg`; Hermes sends OpenAI `image_url` to `/v1/chat/completions` and the model described the image correctly. |
+| QoderCN IPC image requests | Verified | The proxy emits QoderCN's native `qodercn:///agent/file?path=...` image URI scheme instead of the legacy Lingma URI; verified with `/path/to/sample-image.jpg`. |
+| Hermes CLI `hermes chat --image` | Verified | Tested with `--provider custom --model kmodel --image /path/to/sample-image.jpg`; Hermes sends OpenAI `image_url` to `/v1/chat/completions` and the model described the image correctly. |
 | OpenClaw `infer image describe --file` | Verified | Tested with a `lingma-proxy/kmodel` provider configured as `text+image`; OpenClaw sends OpenAI `image_url` and the model described the image correctly. |
 | OpenClaw `agent` image marker | Partially verified | Works after the referenced image is available inside OpenClaw's per-session sandbox. A host path such as `/Users/.../Pictures/ik2.jpg` is rejected by OpenClaw's own sandbox before it reaches the proxy as an image. |
 | Custom agents using standard OpenAI or Anthropic image requests | Expected compatible | These are covered when they send the same OpenAI `image_url` or Anthropic base64 image shapes. Their own chat gateways, screenshot delivery, or file-sending features are outside the proxy layer. |
@@ -723,7 +723,7 @@ Example image command:
 ```bash
 export OPENAI_API_KEY="any"
 codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox --json \
-  --image /Users/tiancheng/Pictures/ik2.jpg \
+  --image /path/to/sample-image.jpg \
   -- '先用一句话描述这张图片的氛围，再运行 pwd，并只返回命令结果。'
 ```
 
